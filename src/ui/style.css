@@ -310,7 +310,7 @@ code, .mono {
 .indicator.violated .dot {
   background: var(--red);
   box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
-  animation: pulse-bad 1.3s infinite;
+  tion: pulse-bad 1.3s infinite;
 }
 @keyframes pulse-bad {
   0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16); }
@@ -765,7 +765,7 @@ code, .mono {
   margin-top: 1.5rem;
 }
 
-/* ── Console wave 2 ────────────────────────────────────── */
+
 .console-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -841,7 +841,7 @@ kbd {
   margin-left: 0.3rem;
 }
 
-/* ── Frame wave 2 ──────────────────────────────────────── */
+
 .frame-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

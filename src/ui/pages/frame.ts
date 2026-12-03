@@ -45,7 +45,7 @@ function pushLog(message: string, allowed: boolean): void {
   if (log.length > 80) log.pop();
 }
 
-/* ── Rendering helpers ──────────────────────────────────── */
+
 
 function renderLever(lever: LeverId): string {
   const current = state[lever];
@@ -54,7 +54,7 @@ function renderLever(lever: LeverId): string {
   const label = LEVER_LABELS[lever];
   const count = pullCounts[lever];
   return `
-    <div class="lever ${pulled ? 'pulled' : ''} ${reason ? 'blocked' : ''}">
+    <div class="lever ${pulled ? 'pulled' : ''} ${reason ? 'blocked' : ''}" data-lever-card="${lever}">
       <div class="lever-name">${label.name}</div>
       <div class="lever-role">${lever} · ${label.role}</div>
       <div class="lever-state">${current}</div>
@@ -138,10 +138,35 @@ function renderLog(): string {
     .join('');
 }
 
- export function renderFrame(): string {
+function renderFrameStats(): string {
   const oracle = evaluatePhysicalTopology(state);
   const allowedCount = log.filter((e) => e.allowed).length;
   const blockedCount = log.filter((e) => !e.allowed).length;
+  return `
+    <div class="frame-stat"><div class="frame-stat-value">${allowedCount}</div><div class="frame-stat-label">allowed ops</div></div>
+    <div class="frame-stat"><div class="frame-stat-value frame-stat-bad">${blockedCount}</div><div class="frame-stat-label">blocked ops</div></div>
+    <div class="frame-stat"><div class="frame-stat-value">${LEVER_IDS.filter((l) => state[l] === 'PULL').length}</div><div class="frame-stat-label">levers pulled</div></div>
+    <div class="frame-stat"><div class="frame-stat-value ${oracle.p1Passed && oracle.p2Passed ? '' : 'frame-stat-bad'}">${oracle.p1Passed && oracle.p2Passed ? 'OK' : 'FAIL'}</div><div class="frame-stat-label">oracle status</div></div>
+  `;
+}
+
+function renderIndicators(): string {
+  const oracle = evaluatePhysicalTopology(state);
+  return `
+    <div class="indicator ${oracle.p1Passed ? '' : 'violated'}">
+      <span class="dot"></span>
+      <span class="indicator-label">Junction-throat block (P1)</span>
+      <span class="indicator-value">${oracle.p1Passed ? 'Clear' : 'Violated'}</span>
+    </div>
+    <div class="indicator ${oracle.p2Passed ? '' : 'violated'}">
+      <span class="dot"></span>
+      <span class="indicator-label">Signal/point lock integrity (P2)</span>
+      <span class="indicator-value">${oracle.p2Passed ? 'OK' : 'Violated'}</span>
+    </div>
+  `;
+}
+
+export function renderFrame(): string {
   return `
     <main class="page">
       <header class="page-header">
@@ -156,39 +181,23 @@ function renderLog(): string {
         <button class="btn" id="frame-reset">Reset frame</button>
       </div>
 
-      <div class="frame-stats">
-        <div class="frame-stat"><div class="frame-stat-value">${allowedCount}</div><div class="frame-stat-label">allowed ops</div></div>
-        <div class="frame-stat"><div class="frame-stat-value frame-stat-bad">${blockedCount}</div><div class="frame-stat-label">blocked ops</div></div>
-        <div class="frame-stat"><div class="frame-stat-value">${LEVER_IDS.filter((l) => state[l] === 'PULL').length}</div><div class="frame-stat-label">levers pulled</div></div>
-        <div class="frame-stat"><div class="frame-stat-value ${oracle.p1Passed && oracle.p2Passed ? '' : 'frame-stat-bad'}">${oracle.p1Passed && oracle.p2Passed ? 'OK' : 'FAIL'}</div><div class="frame-stat-label">oracle status</div></div>
-      </div>
+      <div class="frame-stats" id="frame-stats">${renderFrameStats()}</div>
 
-      <div class="card-row">
-        <div class="indicator ${oracle.p1Passed ? '' : 'violated'}">
-          <span class="dot"></span>
-          <span class="indicator-label">Junction-throat block (P1)</span>
-          <span class="indicator-value">${oracle.p1Passed ? 'Clear' : 'Violated'}</span>
-        </div>
-        <div class="indicator ${oracle.p2Passed ? '' : 'violated'}">
-          <span class="dot"></span>
-          <span class="indicator-label">Signal/point lock integrity (P2)</span>
-          <span class="indicator-value">${oracle.p2Passed ? 'OK' : 'Violated'}</span>
-        </div>
-      </div>
+      <div class="card-row" id="frame-indicators">${renderIndicators()}</div>
 
       <div class="card" style="margin-bottom:1.5rem">
         <h2 style="font-size:1rem;margin-bottom:0.75rem">Track occupancy</h2>
-        ${renderTopology()}
+        <div id="frame-topology">${renderTopology()}</div>
       </div>
 
       <div class="frame-split">
         <div class="card">
           <h2 style="font-size:1rem;margin-bottom:0.75rem">Active state</h2>
-          ${renderActiveSummary()}
+          <div id="frame-active-summary">${renderActiveSummary()}</div>
         </div>
         <div class="card">
           <h2 style="font-size:1rem;margin-bottom:0.75rem">Lever registry</h2>
-          <div class="lever-table-wrap">${renderLeverRegistry()}</div>
+          <div class="lever-table-wrap" id="frame-lever-registry">${renderLeverRegistry()}</div>
         </div>
       </div>
 
@@ -213,15 +222,40 @@ function renderLog(): string {
   `;
 }
 
-function rerender(): void {
-  const page = document.querySelector('.page')!;
+
+
+function updateLeverCard(lever: LeverId): void {
+  const card = document.querySelector<HTMLElement>(`[data-lever-card="${lever}"]`);
+  if (!card) return;
   const wrapper = document.createElement('div');
-  wrapper.innerHTML = renderFrame();
-  page.replaceWith(wrapper.firstElementChild!);
-  attachListeners();
+  wrapper.innerHTML = renderLever(lever);
+  card.replaceWith(wrapper.firstElementChild!);
 }
 
-/* ── Event handling ─────────────────────────────────────── */
+function refreshPanels(): void {
+  const stats = document.getElementById('frame-stats');
+  if (stats) stats.innerHTML = renderFrameStats();
+
+  const indicators = document.getElementById('frame-indicators');
+  if (indicators) indicators.innerHTML = renderIndicators();
+
+  const topology = document.getElementById('frame-topology');
+  if (topology) topology.innerHTML = renderTopology();
+
+  const summary = document.getElementById('frame-active-summary');
+  if (summary) summary.innerHTML = renderActiveSummary();
+
+  const registry = document.getElementById('frame-lever-registry');
+  if (registry) registry.innerHTML = renderLeverRegistry();
+
+  const logEl = document.getElementById('operation-log');
+  if (logEl) logEl.innerHTML = renderLog();
+}
+
+function refreshAllLevers(): void {
+  LEVER_IDS.forEach(updateLeverCard);
+}
+
 
 function handleOperation(lever: LeverId, action: LeverState): void {
   reasons.delete(lever);
@@ -244,7 +278,9 @@ function handleOperation(lever: LeverId, action: LeverState): void {
     if (action === 'PULL') pullCounts[lever]++;
     pushLog(`${LEVER_LABELS[lever].name} (${lever}) ${action} allowed`, true);
   }
-  rerender();
+
+  updateLeverCard(lever);
+  refreshPanels();
 }
 
 function attachListeners(): void {
@@ -253,32 +289,52 @@ function attachListeners(): void {
       preset = btn.dataset.preset as PresetId;
       reasons.clear();
       pushLog(`Preset switched to ${preset}`, true);
-      rerender();
+
+      document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => {
+        const isActive = b.dataset.preset === preset;
+        b.classList.toggle('active', isActive);
+        b.classList.toggle('cursed', b.dataset.preset === 'CURSED_MISSING_CROSSOVER_LOCK');
+      });
+
+      refreshAllLevers();
+      refreshPanels();
     });
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-lever]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  
+  const frameEl = document.querySelector<HTMLElement>('.lever-frame');
+  if (frameEl && !frameEl.dataset.bound) {
+    frameEl.dataset.bound = 'true';
+    frameEl.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-lever]');
+      if (!btn) return;
       handleOperation(btn.dataset.lever as LeverId, btn.dataset.action as LeverState);
     });
-  });
+  }
 
   document.getElementById('frame-reset')?.addEventListener('click', () => {
     state = initialInterlockState();
     reasons.clear();
+    log.length = 0;
     pushLog('Frame reset', true);
-    rerender();
+    refreshAllLevers();
+    refreshPanels();
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-log-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
       logFilter = btn.dataset.logFilter as typeof logFilter;
-      rerender();
+      document.querySelectorAll<HTMLButtonElement>('[data-log-filter]').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      const logEl = document.getElementById('operation-log');
+      if (logEl) logEl.innerHTML = renderLog();
     });
   });
 
   const logEl = document.getElementById('operation-log');
-  if (logEl) {
+  if (logEl && !logEl.dataset.bound) {
+    logEl.dataset.bound = 'true';
     logEl.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
       if (target.dataset.rule) {
@@ -295,7 +351,7 @@ window.addEventListener('qumcad:page-rendered', (e) => {
   if (detail?.route === 'frame') attachListeners();
 });
 
-/* ── Replay ─────────────────────────────────────────────── */
+
 
 const MINIMAL_COUNTEREXAMPLE: Array<{ leverId: LeverId; action: LeverState }> = [
   { leverId: 'point5', action: 'PULL' },
@@ -312,12 +368,21 @@ async function startReplay(): Promise<void> {
   reasons.clear();
   log.length = 0;
 
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.preset === preset);
+  });
+
+  refreshAllLevers();
+  refreshPanels();
+
   for (const op of MINIMAL_COUNTEREXAMPLE) {
     handleOperation(op.leverId, op.action);
     await new Promise((r) => setTimeout(r, 700));
   }
   pushLog('Replay complete — P1 violation reproduced', false);
-  rerender();
+
+  const logEl = document.getElementById('operation-log');
+  if (logEl) logEl.innerHTML = renderLog();
 }
 
 window.addEventListener('qumcad:replay', () => {

@@ -97,7 +97,7 @@ function attachNavToggle(): void {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
-  // Close the menu after navigating
+  
   links.querySelectorAll('a').forEach((a) => {
     a.addEventListener('click', () => {
       links.classList.remove('open');

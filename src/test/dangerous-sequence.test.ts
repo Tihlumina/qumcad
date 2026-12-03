@@ -26,7 +26,7 @@ const dangerousSignal4First: LeverOperation[] = [
   { leverId: 'signal1', action: 'PULL' },
 ];
 
-/** Apply a pull-only sequence under a preset, recording per-step permission. */
+
 function runPullSequence(
   seq: LeverOperation[],
   preset: Parameters<typeof applyOperation>[2]
