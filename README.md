@@ -70,9 +70,9 @@ The product gets sharper every time the suite runs, because the proof is reprodu
 | Resource | Link |
 |---|---|
 | Live app | https://qumcad.vercel.app/ |
-| Demo video | *(https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT)* |
+| Demo video | *https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT* |
 | Evidence Room | https://qumcad.vercel.app/#/evidence |
-| Source code | https://github.com/Tihumlina/qumcad |
+| Source code | https://github.com/Tihlumina/qumcad |
 | Hackathon | Kiroween 2026 — Resurrection |
 
 ## Features
