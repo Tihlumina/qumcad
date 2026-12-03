@@ -6,9 +6,9 @@ Every agent intent is a lever. Every interlocking rule is a hard constraint. Con
 
 **Kiroween 2026** · Resurrection category · Built with Kiro Spec-Driven Development
 
-[Live demo](https://qumcad.vercel.app) · [Demo video](https://youtu.be/YOUR_VIDEO_ID) · [Evidence Room](https://qumcad.vercel.app/#/evidence)
+[Live demo](https://qumcad.vercel.app) · [Demo video](https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT) · [Evidence Room](https://qumcad.vercel.app/#/evidence)
 
-[![Qumcad demo thumbnail](public/qumcad-demo-thumbnail.png)](https://youtu.be/YOUR_VIDEO_ID)
+[![Qumcad demo thumbnail](https://img.youtube.com/vi/0rq948BNKg8/hqdefault.jpg)](https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT)
 
 *Click the thumbnail to watch the demo.*
 
