@@ -449,4 +449,4 @@ Thanks to the Kiro team for the Spec-Driven Development workflow, and to the fas
 
 **Qumcad** · Make conflicting intents impossible.
 
-Built by TIHLUMINA · [@Tihumlina](https://github.com/Tihumlina)
+Built by TIHLUMINA · (https://github.com/Tihumlina)
