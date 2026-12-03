@@ -12,7 +12,6 @@ Every agent intent is a lever. Every interlocking rule is a hard constraint. Con
 
 *Click the thumbnail to watch the demo.*
 
----
 
 ## Table of contents
 
@@ -70,7 +69,7 @@ The product gets sharper every time the suite runs, because the proof is reprodu
 
 | Resource | Link |
 |---|---|
-| Live app | https://qumcad.vercel.app |
+| Live app | https://qumcad.vercel.app/ |
 | Demo video | *(paste YouTube link here)* |
 | Evidence Room | https://qumcad.vercel.app/#/evidence |
 | Source code | https://github.com/Tihumlina/qumcad |
