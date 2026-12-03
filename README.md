@@ -8,7 +8,7 @@ Every agent intent is a lever. Every interlocking rule is a hard constraint. Con
 
 [Live demo](https://qumcad.vercel.app) · [Demo video](https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT) · [Evidence Room](https://qumcad.vercel.app/#/evidence)
 
-[![Qumcad demo thumbnail](https://img.youtube.com/vi/0rq948BNKg8/hqdefault.jpg)](https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT)
+[![Qumcad demo thumbnail](https://img.youtube.com/vi/VJescAujaV8/hqdefault.jpg)](https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT)
 
 *Click the thumbnail to watch the demo.*
 
