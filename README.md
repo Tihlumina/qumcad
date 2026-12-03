@@ -70,7 +70,7 @@ The product gets sharper every time the suite runs, because the proof is reprodu
 | Resource | Link |
 |---|---|
 | Live app | https://qumcad.vercel.app/ |
-| Demo video | *(paste YouTube link here)* |
+| Demo video | *(https://youtu.be/VJescAujaV8?si=jFlm-Qzn47btpEkT)* |
 | Evidence Room | https://qumcad.vercel.app/#/evidence |
 | Source code | https://github.com/Tihumlina/qumcad |
 | Hackathon | Kiroween 2026 — Resurrection |
@@ -449,4 +449,4 @@ Thanks to the Kiro team for the Spec-Driven Development workflow, and to the fas
 
 **Qumcad** · Make conflicting intents impossible.
 
-Built by TIHLUMINA · (https://github.com/Tihumlina)
+Built by TIHLUMINA · (https://github.com/Tihlumina)
